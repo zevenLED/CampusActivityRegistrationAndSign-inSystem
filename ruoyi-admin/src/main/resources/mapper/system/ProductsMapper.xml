@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ProductsMapper">
+    
+    <resultMap type="Products" id="ProductsResult">
+        <result property="id"    column="id"    />
+        <result property="catId"    column="cat_id"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="price"    column="price"    />
+        <result property="originalPrice"    column="original_price"    />
+        <result property="stock"    column="stock"    />
+        <result property="salesVolume"    column="sales_volume"    />
+        <result property="mainImageUrl"    column="main_image_url"    />
+        <result property="isTop"    column="is_top"    />
+        <result property="status"    column="status"    />
+        <result property="isRecommend"    column="is_recommend"    />
+        <result property="specOptions"    column="spec_options"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="publisher"    column="publisher"    />
+    </resultMap>
+
+    <sql id="selectProductsVo">
+        select id, cat_id, name, description, price, original_price, stock, sales_volume, main_image_url, is_top, status, is_recommend, spec_options, create_time, update_time,start_time,end_time,publisher from products
+    </sql>
+
+    <select id="selectProductsList" parameterType="Products" resultMap="ProductsResult">
+        <include refid="selectProductsVo"/>
+        <where>  
+            <if test="catId != null  and catId != ''"> and cat_id = #{catId}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="description != null  and description != ''"> and description like concat('%', #{description}, '%')</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+            <if test="publisher != null "> and publisher = #{publisher}</if>
+        </where>
+        order by
+            create_time DESC
+    </select>
+    
+    <select id="selectProductsById" parameterType="String" resultMap="ProductsResult">
+        <include refid="selectProductsVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertProducts" parameterType="Products">
+        insert into products
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="catId != null and catId != ''">cat_id,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="description != null">description,</if>
+            <if test="price != null">price,</if>
+            <if test="originalPrice != null">original_price,</if>
+            <if test="stock != null">stock,</if>
+            <if test="salesVolume != null">sales_volume,</if>
+            <if test="mainImageUrl != null">main_image_url,</if>
+            <if test="isTop != null">is_top,</if>
+            <if test="status != null">status,</if>
+            <if test="isRecommend != null">is_recommend,</if>
+            <if test="specOptions != null">spec_options,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="publisher != null">publisher,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="catId != null and catId != ''">#{catId},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="price != null">#{price},</if>
+            <if test="originalPrice != null">#{originalPrice},</if>
+            <if test="stock != null">#{stock},</if>
+            <if test="salesVolume != null">#{salesVolume},</if>
+            <if test="mainImageUrl != null">#{mainImageUrl},</if>
+            <if test="isTop != null">#{isTop},</if>
+            <if test="status != null">#{status},</if>
+            <if test="isRecommend != null">#{isRecommend},</if>
+            <if test="specOptions != null">#{specOptions},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="publisher != null">#{publisher},</if>
+         </trim>
+    </insert>
+
+    <update id="updateProducts" parameterType="Products">
+        update products
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="catId != null and catId != ''">cat_id = #{catId},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="originalPrice != null">original_price = #{originalPrice},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="salesVolume != null">sales_volume = #{salesVolume},</if>
+            <if test="mainImageUrl != null">main_image_url = #{mainImageUrl},</if>
+            <if test="isTop != null">is_top = #{isTop},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="isRecommend != null">is_recommend = #{isRecommend},</if>
+            <if test="specOptions != null">spec_options = #{specOptions},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="publisher != null">publisher = #{publisher},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProductsById" parameterType="String">
+        delete from products where id = #{id}
+    </delete>
+
+    <delete id="deleteProductsByIds" parameterType="String">
+        delete from products where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ProductCategoriesMapper">
+    
+    <resultMap type="ProductCategories" id="ProductCategoriesResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="imageUrl"    column="image_url"    />
+        <result property="sortOrder"    column="sort_order"    />
+        <result property="isTop"    column="is_top"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectProductCategoriesVo">
+        select id, name, image_url, sort_order, is_top, create_time from product_categories
+    </sql>
+
+    <select id="selectProductCategoriesList" parameterType="ProductCategories" resultMap="ProductCategoriesResult">
+        <include refid="selectProductCategoriesVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="imageUrl != null  and imageUrl != ''"> and image_url = #{imageUrl}</if>
+            <if test="sortOrder != null "> and sort_order = #{sortOrder}</if>
+            <if test="isTop != null "> and is_top = #{isTop}</if>
+        </where>
+        order by
+        create_time DESC
+    </select>
+    
+    <select id="selectProductCategoriesById" parameterType="String" resultMap="ProductCategoriesResult">
+        <include refid="selectProductCategoriesVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertProductCategories" parameterType="ProductCategories">
+        insert into product_categories
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="imageUrl != null">image_url,</if>
+            <if test="sortOrder != null">sort_order,</if>
+            <if test="isTop != null">is_top,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="imageUrl != null">#{imageUrl},</if>
+            <if test="sortOrder != null">#{sortOrder},</if>
+            <if test="isTop != null">#{isTop},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateProductCategories" parameterType="ProductCategories">
+        update product_categories
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="imageUrl != null">image_url = #{imageUrl},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="isTop != null">is_top = #{isTop},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProductCategoriesById" parameterType="String">
+        delete from product_categories where id = #{id}
+    </delete>
+
+    <delete id="deleteProductCategoriesByIds" parameterType="String">
+        delete from product_categories where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

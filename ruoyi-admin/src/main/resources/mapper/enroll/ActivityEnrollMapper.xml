@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ActivityEnrollMapper">
+    
+    <resultMap type="ActivityEnroll" id="ActivityEnrollResult">
+        <result property="enrollId"    column="enroll_id"    />
+        <result property="activityId"    column="activity_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="userType"    column="user_type"    />
+        <result property="departmentId"    column="department_id"    />
+        <result property="grade"    column="grade"    />
+        <result property="studentId"    column="student_id"    />
+        <result property="phone"    column="phone"    />
+        <result property="email"    column="email"    />
+        <result property="enrollStatus"    column="enroll_status"    />
+        <result property="auditUserId"    column="audit_user_id"    />
+        <result property="auditTime"    column="audit_time"    />
+        <result property="auditRemark"    column="audit_remark"    />
+        <result property="enrollTime"    column="enroll_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="publisher"    column="publisher"    />
+        <result property="mainImageUrl"    column="main_image_url"    />
+        <result property="isTop"    column="is_top"    />
+        <result property="checkinStatus"    column="checkin_status"    />
+    </resultMap>
+
+    <sql id="selectActivityEnrollVo">
+        select enroll_id, activity_id, user_id, user_name, user_type, department_id, grade, student_id, phone, email, enroll_status, audit_user_id, audit_time, audit_remark, enroll_time, remark, is_deleted from activity_enroll
+    </sql>
+
+    <select id="selectActivityEnrollList" parameterType="ActivityEnroll" resultMap="ActivityEnrollResult">
+        <include refid="selectActivityEnrollVo"/>
+        <where>  
+            <if test="activityId != null "> and activity_id = #{activityId}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
+            <if test="userType != null "> and user_type = #{userType}</if>
+            <if test="departmentId != null "> and department_id = #{departmentId}</if>
+            <if test="grade != null  and grade != ''"> and grade = #{grade}</if>
+            <if test="studentId != null  and studentId != ''"> and student_id = #{studentId}</if>
+            <if test="phone != null  and phone != ''"> and phone = #{phone}</if>
+            <if test="email != null  and email != ''"> and email = #{email}</if>
+            <if test="enrollStatus != null "> and enroll_status = #{enrollStatus}</if>
+            <if test="auditUserId != null "> and audit_user_id = #{auditUserId}</if>
+            <if test="auditTime != null "> and audit_time = #{auditTime}</if>
+            <if test="auditRemark != null  and auditRemark != ''"> and audit_remark = #{auditRemark}</if>
+            <if test="enrollTime != null "> and enroll_time = #{enrollTime}</if>
+            <if test="isDeleted != null "> and is_deleted = #{isDeleted}</if>
+            <if test="publisher != null "> and publisher = #{publisher}</if>
+        </where>
+    </select>
+    
+    <select id="selectActivityEnrollByEnrollId" parameterType="Long" resultMap="ActivityEnrollResult">
+        <include refid="selectActivityEnrollVo"/>
+        where enroll_id = #{enrollId}
+    </select>
+    <select id="selectActivityEnrollByUserId" resultType="java.lang.Integer">
+        select COUNT(1) from activity_enroll
+        where
+            activity_id = #{activityId}
+        and
+            user_id = #{userId}
+    </select>
+    <select id="selectActivityEnrollListByPublisherId" parameterType="ActivityEnroll" resultMap="ActivityEnrollResult">
+        SELECT
+        A.*, B.main_image_url, B.name,B.is_top,C.checkin_status
+        FROM activity_enroll A
+        LEFT JOIN products B ON A.activity_id = B.id
+        LEFT JOIN activity_checkin C ON A.enroll_id = C.enroll_id
+        <where>
+            <if test="publisher != null and publisher != ''">
+                B.publisher = #{publisher}
+            </if>
+            <if test="enrollStatus != null">
+                AND A.enroll_status = #{enrollStatus}
+            </if>
+            <if test="userId != null and userId != ''">
+                AND A.user_id = #{userId}
+            </if>
+        </where>
+    </select>
+
+
+    <insert id="insertActivityEnroll" parameterType="ActivityEnroll" useGeneratedKeys="true" keyProperty="enrollId">
+        insert into activity_enroll
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="enrollId != null">enroll_id,</if>
+            <if test="activityId != null">activity_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null and userName != ''">user_name,</if>
+            <if test="userType != null">user_type,</if>
+            <if test="departmentId != null">department_id,</if>
+            <if test="grade != null">grade,</if>
+            <if test="studentId != null">student_id,</if>
+            <if test="phone != null and phone != ''">phone,</if>
+            <if test="email != null">email,</if>
+            <if test="enrollStatus != null">enroll_status,</if>
+            <if test="auditUserId != null">audit_user_id,</if>
+            <if test="auditTime != null">audit_time,</if>
+            <if test="auditRemark != null">audit_remark,</if>
+            <if test="enrollTime != null">enroll_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="enrollId != null">#{enrollId},</if>
+            <if test="activityId != null">#{activityId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="userType != null">#{userType},</if>
+            <if test="departmentId != null">#{departmentId},</if>
+            <if test="grade != null">#{grade},</if>
+            <if test="studentId != null">#{studentId},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="email != null">#{email},</if>
+            <if test="enrollStatus != null">#{enrollStatus},</if>
+            <if test="auditUserId != null">#{auditUserId},</if>
+            <if test="auditTime != null">#{auditTime},</if>
+            <if test="auditRemark != null">#{auditRemark},</if>
+            <if test="enrollTime != null">#{enrollTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateActivityEnroll" parameterType="ActivityEnroll">
+        update activity_enroll
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="activityId != null">activity_id = #{activityId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userName != null and userName != ''">user_name = #{userName},</if>
+            <if test="userType != null">user_type = #{userType},</if>
+            <if test="departmentId != null">department_id = #{departmentId},</if>
+            <if test="grade != null">grade = #{grade},</if>
+            <if test="studentId != null">student_id = #{studentId},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="enrollStatus != null">enroll_status = #{enrollStatus},</if>
+            <if test="auditUserId != null">audit_user_id = #{auditUserId},</if>
+            <if test="auditTime != null">audit_time = #{auditTime},</if>
+            <if test="auditRemark != null">audit_remark = #{auditRemark},</if>
+            <if test="enrollTime != null">enroll_time = #{enrollTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where enroll_id = #{enrollId}
+    </update>
+
+    <delete id="deleteActivityEnrollByEnrollId" parameterType="Long">
+        delete from activity_enroll where enroll_id = #{enrollId}
+    </delete>
+
+    <delete id="deleteActivityEnrollByEnrollIds" parameterType="String">
+        delete from activity_enroll where enroll_id in 
+        <foreach item="enrollId" collection="array" open="(" separator="," close=")">
+            #{enrollId}
+        </foreach>
+    </delete>
+</mapper>

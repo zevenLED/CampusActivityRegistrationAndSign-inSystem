@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ActivityCheckinMapper">
+    
+    <resultMap type="ActivityCheckin" id="ActivityCheckinResult">
+        <result property="checkinId"    column="checkin_id"    />
+        <result property="activityId"    column="activity_id"    />
+        <result property="enrollId"    column="enroll_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="userType"    column="user_type"    />
+        <result property="checkinType"    column="checkin_type"    />
+        <result property="checkinTime"    column="checkin_time"    />
+        <result property="checkoutTime"    column="checkout_time"    />
+        <result property="checkinStatus"    column="checkin_status"    />
+        <result property="lateMinute"    column="late_minute"    />
+        <result property="earlyMinute"    column="early_minute"    />
+        <result property="checkinOperatorId"    column="checkin_operator_id"    />
+        <result property="checkinRemark"    column="checkin_remark"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectActivityCheckinVo">
+        select checkin_id, activity_id, enroll_id, user_id, user_name, user_type, checkin_type, checkin_time, checkout_time, checkin_status, late_minute, early_minute, checkin_operator_id, checkin_remark, create_time, is_deleted from activity_checkin
+    </sql>
+
+    <select id="selectActivityCheckinList" parameterType="ActivityCheckin" resultMap="ActivityCheckinResult">
+        <include refid="selectActivityCheckinVo"/>
+        <where>
+            <if test="activityId != null "> and activity_id = #{activityId}</if>
+            <if test="enrollId != null "> and enroll_id = #{enrollId}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
+            <if test="userType != null "> and user_type = #{userType}</if>
+            <if test="checkinType != null "> and checkin_type = #{checkinType}</if>
+            <if test="checkinTime != null "> and checkin_time = #{checkinTime}</if>
+            <if test="checkoutTime != null "> and checkout_time = #{checkoutTime}</if>
+            <if test="checkinStatus != null "> and checkin_status = #{checkinStatus}</if>
+            <if test="lateMinute != null "> and late_minute = #{lateMinute}</if>
+            <if test="earlyMinute != null "> and early_minute = #{earlyMinute}</if>
+            <if test="checkinOperatorId != null "> and checkin_operator_id = #{checkinOperatorId}</if>
+            <if test="checkinRemark != null  and checkinRemark != ''"> and checkin_remark = #{checkinRemark}</if>
+            <if test="isDeleted != null "> and is_deleted = #{isDeleted}</if>
+        </where>
+    </select>
+    
+    <select id="selectActivityCheckinByCheckinId" parameterType="String" resultMap="ActivityCheckinResult">
+        <include refid="selectActivityCheckinVo"/>
+        where checkin_id = #{checkinId}
+    </select>
+    <select id="selectActivityCheckinNotRepeat"  parameterType="ActivityCheckin" resultMap="ActivityCheckinResult">
+        <include refid="selectActivityCheckinVo"/>
+        where user_id = #{userId}
+        and activity_id = #{activityId}
+    </select>
+
+    <insert id="insertActivityCheckin" parameterType="ActivityCheckin" useGeneratedKeys="true" keyProperty="checkinId">
+        insert into activity_checkin
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="checkinId != null">checkin_id,</if>
+            <if test="activityId != null">activity_id,</if>
+            <if test="enrollId != null">enroll_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null and userName != ''">user_name,</if>
+            <if test="userType != null">user_type,</if>
+            <if test="checkinType != null">checkin_type,</if>
+            <if test="checkinTime != null">checkin_time,</if>
+            <if test="checkoutTime != null">checkout_time,</if>
+            <if test="checkinStatus != null">checkin_status,</if>
+            <if test="lateMinute != null">late_minute,</if>
+            <if test="earlyMinute != null">early_minute,</if>
+            <if test="checkinOperatorId != null">checkin_operator_id,</if>
+            <if test="checkinRemark != null">checkin_remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="checkinId != null">#{checkinId},</if>
+            <if test="activityId != null">#{activityId},</if>
+            <if test="enrollId != null">#{enrollId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="userType != null">#{userType},</if>
+            <if test="checkinType != null">#{checkinType},</if>
+            <if test="checkinTime != null">#{checkinTime},</if>
+            <if test="checkoutTime != null">#{checkoutTime},</if>
+            <if test="checkinStatus != null">#{checkinStatus},</if>
+            <if test="lateMinute != null">#{lateMinute},</if>
+            <if test="earlyMinute != null">#{earlyMinute},</if>
+            <if test="checkinOperatorId != null">#{checkinOperatorId},</if>
+            <if test="checkinRemark != null">#{checkinRemark},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateActivityCheckin" parameterType="ActivityCheckin">
+        update activity_checkin
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="activityId != null">activity_id = #{activityId},</if>
+            <if test="enrollId != null">enroll_id = #{enrollId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userName != null and userName != ''">user_name = #{userName},</if>
+            <if test="userType != null">user_type = #{userType},</if>
+            <if test="checkinType != null">checkin_type = #{checkinType},</if>
+            <if test="checkinTime != null">checkin_time = #{checkinTime},</if>
+            <if test="checkoutTime != null">checkout_time = #{checkoutTime},</if>
+            <if test="checkinStatus != null">checkin_status = #{checkinStatus},</if>
+            <if test="lateMinute != null">late_minute = #{lateMinute},</if>
+            <if test="earlyMinute != null">early_minute = #{earlyMinute},</if>
+            <if test="checkinOperatorId != null">checkin_operator_id = #{checkinOperatorId},</if>
+            <if test="checkinRemark != null">checkin_remark = #{checkinRemark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where checkin_id = #{checkinId}
+    </update>
+
+    <delete id="deleteActivityCheckinByCheckinId" parameterType="Long">
+        delete from activity_checkin where checkin_id = #{checkinId}
+    </delete>
+
+    <delete id="deleteActivityCheckinByCheckinIds" parameterType="String">
+        delete from activity_checkin where checkin_id in 
+        <foreach item="checkinId" collection="array" open="(" separator="," close=")">
+            #{checkinId}
+        </foreach>
+    </delete>
+</mapper>

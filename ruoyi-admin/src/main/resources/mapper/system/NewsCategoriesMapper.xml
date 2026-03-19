@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.NewsCategoriesMapper">
+    
+    <resultMap type="NewsCategories" id="NewsCategoriesResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="sortOrder"    column="sort_order"    />
+        <result property="isShow"    column="is_show"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectNewsCategoriesVo">
+        select id, name, sort_order, is_show, create_time from news_categories
+    </sql>
+
+    <select id="selectNewsCategoriesList" parameterType="NewsCategories" resultMap="NewsCategoriesResult">
+        <include refid="selectNewsCategoriesVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="sortOrder != null "> and sort_order = #{sortOrder}</if>
+            <if test="isShow != null "> and is_show = #{isShow}</if>
+        </where>
+    </select>
+    
+    <select id="selectNewsCategoriesById" parameterType="String" resultMap="NewsCategoriesResult">
+        <include refid="selectNewsCategoriesVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertNewsCategories" parameterType="NewsCategories">
+        insert into news_categories
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="sortOrder != null">sort_order,</if>
+            <if test="isShow != null">is_show,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="sortOrder != null">#{sortOrder},</if>
+            <if test="isShow != null">#{isShow},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateNewsCategories" parameterType="NewsCategories">
+        update news_categories
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="isShow != null">is_show = #{isShow},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteNewsCategoriesById" parameterType="String">
+        delete from news_categories where id = #{id}
+    </delete>
+
+    <delete id="deleteNewsCategoriesByIds" parameterType="String">
+        delete from news_categories where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

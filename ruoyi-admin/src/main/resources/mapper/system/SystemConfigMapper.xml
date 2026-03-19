@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SystemConfigMapper">
+    
+    <resultMap type="SystemConfig" id="SystemConfigResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="recordNumber"    column="record_number"    />
+        <result property="copyrightInfo"    column="copyright_info"    />
+        <result property="carouselChartUrl"    column="carousel_chart_url"    />
+        <result property="logoUrl"    column="logo_url"    />
+    </resultMap>
+
+    <sql id="selectSystemConfigVo">
+        select id, name, record_number, copyright_info, carousel_chart_url, logo_url from system_config
+    </sql>
+
+    <select id="selectSystemConfigList" parameterType="SystemConfig" resultMap="SystemConfigResult">
+        <include refid="selectSystemConfigVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectSystemConfigById" parameterType="String" resultMap="SystemConfigResult">
+        <include refid="selectSystemConfigVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSystemConfig" parameterType="SystemConfig">
+        insert into system_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="recordNumber != null">record_number,</if>
+            <if test="copyrightInfo != null">copyright_info,</if>
+            <if test="carouselChartUrl != null">carousel_chart_url,</if>
+            <if test="logoUrl != null">logo_url,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="recordNumber != null">#{recordNumber},</if>
+            <if test="copyrightInfo != null">#{copyrightInfo},</if>
+            <if test="carouselChartUrl != null">#{carouselChartUrl},</if>
+            <if test="logoUrl != null">#{logoUrl},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSystemConfig" parameterType="SystemConfig">
+        update system_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="recordNumber != null">record_number = #{recordNumber},</if>
+            <if test="copyrightInfo != null">copyright_info = #{copyrightInfo},</if>
+            <if test="carouselChartUrl != null">carousel_chart_url = #{carouselChartUrl},</if>
+            <if test="logoUrl != null">logo_url = #{logoUrl},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSystemConfigById" parameterType="String">
+        delete from system_config where id = #{id}
+    </delete>
+
+    <delete id="deleteSystemConfigByIds" parameterType="String">
+        delete from system_config where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.NewsMapper">
+    
+    <resultMap type="News" id="NewsResult">
+        <result property="id"    column="id"    />
+        <result property="categoryId"    column="category_id"    />
+        <result property="title"    column="title"    />
+        <result property="summary"    column="summary"    />
+        <result property="content"    column="content"    />
+        <result property="coverImageUrl"    column="cover_image_url"    />
+        <result property="author"    column="author"    />
+        <result property="publishTime"    column="publish_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="viewCount"    column="view_count"    />
+        <result property="isTop"    column="is_top"    />
+        <result property="status"    column="status"    />
+    </resultMap>
+
+    <sql id="selectNewsVo">
+        select id, category_id, title, summary, content, cover_image_url, author, publish_time, update_time, view_count, is_top, status from news
+    </sql>
+
+    <select id="selectNewsList" parameterType="News" resultMap="NewsResult">
+        <include refid="selectNewsVo"/>
+        <where>  
+            <if test="categoryId != null  and categoryId != ''"> and category_id = #{categoryId}</if>
+            <if test="title != null  and title != ''"> and title like concat('%', #{title}, '%')</if>
+            <if test="author != null  and author != ''"> and author = #{author}</if>
+            <if test="publishTime != null ">
+                and publish_time &gt;= DATE_FORMAT(#{publishTime}, '%Y-%m-%d 00:00:00')
+                and publish_time &lt;= DATE_FORMAT(#{publishTime}, '%Y-%m-%d 23:59:59')
+            </if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+        order by publish_time desc
+    </select>
+    
+    <select id="selectNewsById" parameterType="String" resultMap="NewsResult">
+        <include refid="selectNewsVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertNews" parameterType="News">
+        insert into news
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="categoryId != null and categoryId != ''">category_id,</if>
+            <if test="title != null and title != ''">title,</if>
+            <if test="summary != null and summary != ''">summary,</if>
+            <if test="content != null and content != ''">content,</if>
+            <if test="coverImageUrl != null">cover_image_url,</if>
+            <if test="author != null and author != ''">author,</if>
+            <if test="publishTime != null">publish_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="viewCount != null">view_count,</if>
+            <if test="isTop != null">is_top,</if>
+            <if test="status != null">status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="categoryId != null and categoryId != ''">#{categoryId},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="summary != null and summary != ''">#{summary},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="coverImageUrl != null">#{coverImageUrl},</if>
+            <if test="author != null and author != ''">#{author},</if>
+            <if test="publishTime != null">#{publishTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="viewCount != null">#{viewCount},</if>
+            <if test="isTop != null">#{isTop},</if>
+            <if test="status != null">#{status},</if>
+         </trim>
+    </insert>
+
+    <update id="updateNews" parameterType="News">
+        update news
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="categoryId != null and categoryId != ''">category_id = #{categoryId},</if>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="summary != null and summary != ''">summary = #{summary},</if>
+            <if test="content != null and content != ''">content = #{content},</if>
+            <if test="coverImageUrl != null">cover_image_url = #{coverImageUrl},</if>
+            <if test="author != null and author != ''">author = #{author},</if>
+            <if test="publishTime != null">publish_time = #{publishTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="viewCount != null">view_count = #{viewCount},</if>
+            <if test="isTop != null">is_top = #{isTop},</if>
+            <if test="status != null">status = #{status},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteNewsById" parameterType="String">
+        delete from news where id = #{id}
+    </delete>
+
+    <delete id="deleteNewsByIds" parameterType="String">
+        delete from news where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
